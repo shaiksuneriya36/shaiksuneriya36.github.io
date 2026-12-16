@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Shaik Suneriya, a computer science student and aspiring software developer.">
+  <title>Shaik Suneriya | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2e;
+      --surface-2: #18233b;
+      --text: #edf2ff;
+      --muted: #a8b3ca;
+      --accent: #8b9cff;
+      --accent-2: #57dfc1;
+      --line: rgba(255,255,255,.10);
+      --shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    body.light {
+      --bg: #f5f7fc;
+      --surface: #ffffff;
+      --surface-2: #edf1fa;
+      --text: #18223a;
+      --muted: #5c6880;
+      --accent: #5368df;
+      --accent-2: #078d78;
+      --line: rgba(20,35,70,.12);
+      --shadow: 0 18px 45px rgba(35,50,90,.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+      transition: background .25s, color .25s;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-weight: 800; font-size: 1.1rem; letter-spacing: -.04em; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 25px; align-items: center; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .92rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent-2); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .icon-btn, .menu-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      width: 40px; height: 40px; border-radius: 12px; cursor: pointer;
+    }
+    .menu-btn { display: none; font-size: 1.15rem; }
+    .hero { padding: 105px 0 85px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      background: var(--accent); opacity: .13; filter: blur(100px); right: -130px; top: -130px; pointer-events: none;
+    }
+    .eyebrow { color: var(--accent-2); text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 800; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.4rem); line-height: 1.05; letter-spacing: -.065em; margin: 18px 0; max-width: 850px; }
+    h1 span { color: var(--accent); }
+    .hero-copy { color: var(--muted); max-width: 650px; font-size: 1.1rem; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 12px; font-weight: 700; border: 1px solid var(--line); transition: transform .2s, opacity .2s; cursor: pointer; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 38px; color: var(--muted); font-size: .9rem; }
+    .hero-meta span::before { content: "✦"; color: var(--accent-2); margin-right: 8px; }
+    section { padding: 75px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -.045em; margin-top: 7px; }
+    .section-head p { color: var(--muted); margin-top: 8px; max-width: 650px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 27px; box-shadow: var(--shadow); }
+    .about-text p { color: var(--muted); margin-bottom: 14px; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fact { background: var(--surface-2); border-radius: 14px; padding: 17px; }
+    .fact strong { display: block; font-size: 1.05rem; }
+    .fact small { color: var(--muted); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card h3 { margin-bottom: 14px; font-size: 1.05rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 6px 10px; border-radius: 9px; background: var(--surface-2); color: var(--muted); font-size: .84rem; border: 1px solid var(--line); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { display: flex; flex-direction: column; min-height: 255px; }
+    .project-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+    .project-icon { width: 44px; height: 44px; display: grid; place-items: center; background: var(--surface-2); border-radius: 13px; font-size: 1.3rem; }
+    .project-type { color: var(--accent-2); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    .project h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .project p { color: var(--muted); font-size: .93rem; margin-bottom: 17px; }
+    .project .tags { margin-top: auto; }
+    .education { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .education h3 { margin-bottom: 6px; }
+    .education p, .education small { color: var(--muted); }
+    .timeline-mark { color: var(--accent-2); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .contact-panel p { color: var(--muted); max-width: 620px; margin-top: 8px; }
+    footer { padding: 25px 0 35px; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    #topBtn { position: fixed; right: 22px; bottom: 22px; width: 43px; height: 43px; border: 0; border-radius: 13px; background: var(--accent); color: white; cursor: pointer; display: none; box-shadow: var(--shadow); }
+    #topBtn.show { display: block; }
+    @media (max-width: 760px) {
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px 22px; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .about-grid, .skills-grid, .project-grid, .education { grid-template-columns: 1fr; }
+      .hero { padding: 78px 0 60px; }
+      section { padding: 58px 0; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home">SS<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Switch theme">☼</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <p class="eyebrow">Computer Science Student · Aspiring Developer</p>
+        <h1>Hi, I'm <span>Shaik Suneriya.</span><br>Building my future in tech.</h1>
+        <p class="hero-copy">I'm a B.Tech student graduating in 2028, learning to turn ideas into useful applications. I'm currently strengthening my Python, frontend development and problem-solving skills as I prepare for software engineering opportunities.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#projects">Explore my projects <span>↗</span></a>
+          <a class="btn btn-secondary" href="#contact">Let's connect</a>
+        </div>
+        <div class="hero-meta">
+          <span>Graduating 2028</span>
+          <span>Python learner</span>
+          <span>Frontend development</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">A little about me</p>
+          <h2>Curious mind. Consistent learner.</h2>
+        </div>
+        <div class="about-grid">
+          <article class="panel about-text reveal">
+            <p>I'm pursuing a Bachelor of Technology and preparing for campus placements. I enjoy learning by building projects, practising programming fundamentals and understanding how applications work from the user interface to the backend.</p>
+            <p>My current focus is improving my Python programming, strengthening HTML, CSS and JavaScript, and developing the problem-solving skills needed for service-based and product-based companies.</p>
+            <p>I believe in learning step by step, practising regularly and improving through real projects.</p>
+          </article>
+          <aside class="panel facts reveal">
+            <div class="fact"><strong>B.Tech</strong><small>Undergraduate</small></div>
+            <div class="fact"><strong>2028</strong><small>Expected graduation</small></div>
+            <div class="fact"><strong>Python</strong><small>Current learning focus</small></div>
+            <div class="fact"><strong>Web</strong><small>Frontend development</small></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What I'm learning</p>
+          <h2>Skills & technologies</h2>
+          <p>A snapshot of the tools and concepts I've studied or worked with. I'm continuing to build confidence through practice.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="panel skill-card reveal">
+            <h3>Programming</h3>
+            <div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">Java</span></div>
+          </article>
+          <article class="panel skill-card reveal">
+            <h3>Frontend</h3>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">React</span></div>
+          </article>
+          <article class="panel skill-card reveal">
+            <h3>Database & backend</h3>
+            <div class="tags"><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Node.js</span><span class="tag">Express</span></div>
+          </article>
+          <article class="panel skill-card reveal">
+            <h3>Computer science</h3>
+            <div class="tags"><span class="tag">DBMS</span><span class="tag">Data Structures</span><span class="tag">OOP fundamentals</span></div>
+          </article>
+          <article class="panel skill-card reveal">
+            <h3>Tools</h3>
+            <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></div>
+          </article>
+          <article class="panel skill-card reveal">
+            <h3>Professional skills</h3>
+            <div class="tags"><span class="tag">Communication</span><span class="tag">Teamwork</span><span class="tag">Time management</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Things I've built</p>
+          <h2>Featured projects</h2>
+          <p>Projects that helped me practise programming, frontend design and full-stack application development.</p>
+        </div>
+        <div class="project-grid">
+          <article class="panel project reveal">
+            <div class="project-top"><div class="project-icon">📚</div><span class="project-type">Full-stack</span></div>
+            <h3>Library Management System</h3>
+            <p>A web application for managing library activities, including books, members, loans and requests. Built with a React frontend and an Express/MongoDB backend, with authentication and reporting features.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div>
+          </article>
+          <article class="panel project reveal">
+            <div class="project-top"><div class="project-icon">🎯</div><span class="project-type">Full-stack</span></div>
+            <h3>Placement Portal</h3>
+            <p>A placement-focused web application developed to practise building a React interface, connecting APIs and organising frontend and backend components.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Axios</span><span class="tag">MongoDB</span></div>
+          </article>
+          <article class="panel project reveal">
+            <div class="project-top"><div class="project-icon">🗓️</div><span class="project-type">Python</span></div>
+            <h3>Python Calendar Application</h3>
+            <p>A beginner Python project that uses the built-in calendar module to display a selected month and year.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Calendar module</span></div>
+          </article>
+          <article class="panel project reveal">
+            <div class="project-top"><div class="project-icon">📝</div><span class="project-type">Frontend</span></div>
+            <h3>Student Registration Form</h3>
+            <p>An HTML form interface with fields for student details, contact information, gender, course selection and other form controls.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">Forms</span><span class="tag">CSS practice</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">My learning journey</p>
+          <h2>Education & goals</h2>
+        </div>
+        <div class="education">
+          <article class="panel reveal">
+            <span class="timeline-mark">2028 · Expected</span>
+            <h3>Bachelor of Technology</h3>
+            <p>Undergraduate student</p>
+            <small>Currently completing the degree and preparing for campus placements.</small>
+          </article>
+          <article class="panel reveal">
+            <span class="timeline-mark">Current focus</span>
+            <h3>Placement preparation</h3>
+            <p>Python · DSA · Frontend development</p>
+            <small>Working towards software development roles in both service-based and product-based companies.</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="panel contact-panel reveal">
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2>Let's connect and learn together.</h2>
+            <p>I'm interested in learning opportunities, internships, collaborations and connecting with people in technology. You can find my GitHub profile below.</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/shaiksuneriya36" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Shaik Suneriya. Built with HTML, CSS & JavaScript.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+  <button id="topBtn" aria-label="Back to top">↑</button>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const topBtn = document.getElementById("topBtn");
+
+    // Restore the visitor's chosen theme.
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    if (savedTheme === "light") document.body.classList.add("light");
+    themeToggle.textContent = document.body.classList.contains("light") ? "☾" : "☼";
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const theme = document.body.classList.contains("light") ? "light" : "dark";
+      localStorage.setItem("portfolio-theme", theme);
+      themeToggle.textContent = theme === "light" ? "☾" : "☼";
+    });
+
+    // Mobile navigation.
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    // Reveal sections as they enter the viewport.
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(item => observer.observe(item));
+
+    // Back-to-top button and footer year.
+    window.addEventListener("scroll", () => {
+      topBtn.classList.toggle("show", window.scrollY > 450);
+    });
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
